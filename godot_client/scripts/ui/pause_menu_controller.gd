@@ -1,8 +1,15 @@
 class_name PauseMenuController
 extends Control
-## Pause menu supporting resume, Android quality presets, render scaling,
-## touch sensitivity, audio bus volumes, and scene/player reset.
+## Pause menu & reusable Settings panel supporting resume, Android quality presets,
+## render scaling, touch sensitivity, audio bus volumes, scene resets, and Main Menu return.
 
+signal settings_closed()
+
+const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
+
+@export var settings_only_mode: bool = false
+
+@onready var title_label: Label = %Title
 @onready var resume_button: Button = %ResumeButton
 @onready var preset_option: OptionButton = %QualityPresetOption
 @onready var render_scale_slider: HSlider = %RenderScaleSlider
@@ -14,8 +21,11 @@ extends Control
 @onready var master_vol_slider: HSlider = %MasterVolumeSlider
 @onready var sfx_vol_slider: HSlider = %SFXVolumeSlider
 @onready var ambient_vol_slider: HSlider = %AmbientVolumeSlider
+@onready var bottom_buttons: HBoxContainer = %BottomButtons
 @onready var reset_pos_button: Button = %ResetPositionButton
 @onready var reload_scene_button: Button = %ReloadSceneButton
+@onready var main_menu_button: Button = %MainMenuButton
+@onready var settings_back_button: Button = %SettingsBackButton
 
 
 func _ready() -> void:
@@ -38,10 +48,61 @@ func _ready() -> void:
 	ambient_vol_slider.value_changed.connect(_on_ambient_volume_changed)
 	reset_pos_button.pressed.connect(_on_reset_position_pressed)
 	reload_scene_button.pressed.connect(_on_reload_scene_pressed)
+	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	settings_back_button.pressed.connect(close_settings)
 
-	GameStateManager.state_changed.connect(_on_game_state_changed)
+	if not settings_only_mode:
+		GameStateManager.state_changed.connect(_on_game_state_changed)
 	GraphicsSettings.settings_applied.connect(_on_settings_applied)
+	_apply_mode_layout()
 	_sync_controls_from_settings()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and settings_only_mode and visible:
+		close_settings()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not settings_only_mode or not visible:
+		return
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		close_settings()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo and key_event.keycode == KEY_BACK:
+			close_settings()
+			get_viewport().set_input_as_handled()
+
+
+func open_settings() -> void:
+	_apply_mode_layout()
+	_sync_controls_from_settings()
+	visible = true
+	settings_back_button.grab_focus()
+
+
+func close_settings() -> void:
+	if not visible:
+		return
+	visible = false
+	settings_closed.emit()
+
+
+func _apply_mode_layout() -> void:
+	if settings_only_mode:
+		title_label.text = "Settings"
+		resume_button.visible = false
+		bottom_buttons.visible = false
+		main_menu_button.visible = false
+		settings_back_button.visible = true
+	else:
+		title_label.text = "Investigation Paused"
+		resume_button.visible = true
+		bottom_buttons.visible = true
+		main_menu_button.visible = true
+		settings_back_button.visible = false
 
 
 func _sync_controls_from_settings() -> void:
@@ -58,6 +119,8 @@ func _sync_controls_from_settings() -> void:
 
 
 func _on_game_state_changed(_prev: GameStateManager.GameState, next_state: GameStateManager.GameState) -> void:
+	if settings_only_mode:
+		return
 	visible = next_state == GameStateManager.GameState.PAUSED
 	if visible:
 		_sync_controls_from_settings()
@@ -82,16 +145,16 @@ func _on_render_scale_changed(value: float) -> void:
 
 
 func _on_sensitivity_changed(value: float) -> void:
-	GraphicsSettings.touch_sensitivity = value
+	GraphicsSettings.set_touch_sensitivity(value)
 	sensitivity_value.text = "%.2f" % value
 
 
 func _on_invert_y_toggled(enabled: bool) -> void:
-	GraphicsSettings.invert_y = enabled
+	GraphicsSettings.set_invert_y(enabled)
 
 
 func _on_desktop_touch_toggled(enabled: bool) -> void:
-	GraphicsSettings.show_touch_controls_on_desktop = enabled
+	GraphicsSettings.set_show_touch_controls_on_desktop(enabled)
 
 
 func _on_master_volume_changed(value: float) -> void:
@@ -112,5 +175,10 @@ func _on_reset_position_pressed() -> void:
 
 
 func _on_reload_scene_pressed() -> void:
-	GameStateManager.set_state(GameStateManager.GameState.PLAYING)
+	GameStateManager.start_investigation()
 	get_tree().reload_current_scene()
+
+
+func _on_main_menu_pressed() -> void:
+	GameStateManager.prepare_for_main_menu()
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

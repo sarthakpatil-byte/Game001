@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GhostTypeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ghost_type_data.gd" id="1_ghost"]
+
+[resource]
+script = ExtResource("1_ghost")
+ghost_id = "echo_shade"
+display_name = "Echo Shade"
+summary = "A quiet, temperature-dropping entity known for repeating human whispers on magnetic tape and spiking EMF sensors to Level 5."
+matching_evidence = PackedStringArray("EMF Level 5", "Audio Whisper (EVP)", "Cold Draft")
+max_emf_level = 5
+briefing_clue = "Witnesses noticed sharp cold drafts along the floorboards and heard faint whispered names drifting from the Study."
+emf_clue = "Breaker log records sustained electromagnetic spikes peaking at EMF Level 5 (5.4 mG) in the Living Room."
+tape_clue = "Magnetic tape playback captures a clear whispered voice answering at 03:14 with rapid frost static."
+roam_speed = 1.4
+hunt_speed = 2.75
+idle_duration_min = 3.0
+idle_duration_max = 5.5
+event_cooldown_min = 9.0
+event_cooldown_max = 16.0
+hunt_chance = 0.18
+emf_emission_range = 6.0
+emf_roam_level = 2
+emf_event_level = 5
+light_event_weight = 0.25
+door_event_weight = 0.10
+sound_event_weight = 0.65
+manifest_color = Color(0.45, 0.86, 0.96, 1)

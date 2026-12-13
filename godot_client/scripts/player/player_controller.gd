@@ -32,6 +32,7 @@ func _ready() -> void:
 	_spawn_transform = global_transform
 	input_provider.crouch_toggle_requested.connect(_on_crouch_toggle_requested)
 	input_provider.flashlight_toggle_requested.connect(_on_flashlight_toggle_requested)
+	input_provider.tool_switch_requested.connect(_on_tool_switch_requested)
 	input_provider.interact_requested.connect(_on_interact_requested)
 	input_provider.pause_requested.connect(_on_pause_requested)
 
@@ -120,7 +121,11 @@ func _on_crouch_toggle_requested() -> void:
 
 
 func _on_flashlight_toggle_requested() -> void:
-	equipment_manager.trigger_primary_action()
+	equipment_manager.trigger_flashlight_toggle()
+
+
+func _on_tool_switch_requested() -> void:
+	equipment_manager.cycle_tool()
 
 
 func _on_interact_requested() -> void:

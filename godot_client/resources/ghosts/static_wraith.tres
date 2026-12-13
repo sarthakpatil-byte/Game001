@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GhostTypeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ghost_type_data.gd" id="1_ghost"]
+
+[resource]
+script = ExtResource("1_ghost")
+ghost_id = "static_wraith"
+display_name = "Static Wraith"
+summary = "A volatile electrical entity that overwhelms circuits with EMF Level 5 surges and leaves luminescent handprints without vocal EVP."
+matching_evidence = PackedStringArray("EMF Level 5", "Electrical Surge", "UV Handprint")
+max_emf_level = 5
+briefing_clue = "Tenants reported hallway bulbs shattering overnight and faint luminescent handprints left near doorframes."
+emf_clue = "Charred fuse log shows violent EMF Level 5 (6.1 mG) electrical surges across the Living Room wall."
+tape_clue = "Tape captures intense broadband electrical static bursts—no spoken voice or EVP whisper is present."
+roam_speed = 2.2
+hunt_speed = 3.3
+idle_duration_min = 1.5
+idle_duration_max = 3.2
+event_cooldown_min = 6.0
+event_cooldown_max = 11.5
+hunt_chance = 0.30
+emf_emission_range = 8.0
+emf_roam_level = 3
+emf_event_level = 5
+light_event_weight = 0.70
+door_event_weight = 0.10
+sound_event_weight = 0.20
+manifest_color = Color(0.58, 0.56, 1, 1)

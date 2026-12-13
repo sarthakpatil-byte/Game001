@@ -8,6 +8,7 @@ extends Control
 @onready var noclip_button: Button = %NoclipButton
 @onready var cycle_quality_button: Button = %CycleQualityButton
 @onready var reset_spawn_button: Button = %DebugResetButton
+@onready var force_hunt_button: Button = %ForceHuntButton
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 	noclip_button.pressed.connect(DebugManager.toggle_noclip)
 	cycle_quality_button.pressed.connect(GraphicsSettings.cycle_preset)
 	reset_spawn_button.pressed.connect(GameStateManager.request_player_reset)
+	force_hunt_button.pressed.connect(DebugManager.request_force_hunt)
 
 
 func _process(_delta: float) -> void:
@@ -38,7 +40,8 @@ func _process(_delta: float) -> void:
 		+ "Quality: %s (Scale %.0f%%)\n" % [GraphicsSettings.get_preset_label(), GraphicsSettings.render_scale * 100.0]
 		+ "State: %s | Room: %s\n" % [GameStateManager.get_state_name(), GameStateManager.current_room]
 		+ "Pos: (%.2f, %.2f, %.2f) | Speed: %.2f m/s\n" % [pos.x, pos.y, pos.z, speed]
-		+ "Flashlight: %s | Target: %s" % ["ON" if DebugManager.flashlight_on else "OFF", DebugManager.current_target_label]
+		+ "Flashlight: %s | Target: %s\n" % ["ON" if DebugManager.flashlight_on else "OFF", DebugManager.current_target_label]
+		+ "Ghost: %s | AI: %s | Room: %s" % [DebugManager.ghost_type_name, DebugManager.ghost_state_name, DebugManager.ghost_room_name]
 	)
 
 	fullbright_button.text = "Fullbright: ON" if DebugManager.fullbright_enabled else "Fullbright: OFF"

@@ -9,6 +9,7 @@ extends EquipmentItem
 @export var spot_angle_deg: float = 34.0
 
 @onready var spot_light: SpotLight3D = $SpotLight3D
+@onready var flashlight_body: MeshInstance3D = $FlashlightBody
 @onready var lens_mesh: MeshInstance3D = $FlashlightBody/LensMesh
 
 
@@ -21,6 +22,20 @@ func _ready() -> void:
 	spot_light.shadow_enabled = GraphicsSettings.shadows_enabled
 	GraphicsSettings.settings_applied.connect(_on_graphics_settings_applied)
 	set_active(default_on, false)
+
+
+func equip() -> void:
+	is_equipped = true
+	visible = true
+	if flashlight_body != null:
+		flashlight_body.visible = true
+
+
+func unequip() -> void:
+	is_equipped = false
+	visible = true
+	if flashlight_body != null:
+		flashlight_body.visible = false
 
 
 func set_active(active: bool, play_audio: bool = true) -> void:

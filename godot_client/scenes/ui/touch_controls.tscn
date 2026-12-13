@@ -42,12 +42,19 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -216.0
+offset_left = -322.0
 offset_top = 18.0
 offset_right = -18.0
 offset_bottom = 66.0
 grow_horizontal = 0
 theme_override_constants/separation = 10
+
+[node name="JournalButton" type="Button" parent="TopRightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 46)
+layout_mode = 2
+focus_mode = 0
+text = "JOURNAL"
 
 [node name="DebugButton" type="Button" parent="TopRightControls"]
 unique_name_in_owner = true
@@ -70,7 +77,7 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -248.0
+offset_left = -272.0
 offset_top = -268.0
 offset_right = -24.0
 offset_bottom = -24.0
@@ -100,7 +107,7 @@ text = "LIGHT: ON"
 
 [node name="SprintButton" type="Button" parent="ActionPad/ActionRow1"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 54)
+custom_minimum_size = Vector2(118, 54)
 layout_mode = 2
 focus_mode = 0
 text = "SPRINT"
@@ -109,6 +116,13 @@ text = "SPRINT"
 layout_mode = 2
 alignment = 2
 theme_override_constants/separation = 12
+
+[node name="ToolButton" type="Button" parent="ActionPad/ActionRow2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 50)
+layout_mode = 2
+focus_mode = 0
+text = "TOOL: FLASH"
 
 [node name="CrouchButton" type="Button" parent="ActionPad/ActionRow2"]
 unique_name_in_owner = true

@@ -22,16 +22,17 @@ func can_interact(actor: Node) -> bool:
 
 
 func _on_interact(_actor: Node) -> void:
+	var resolved_note := GameStateManager.get_clue_for_evidence(evidence_id, inspection_note)
 	if collect_on_interact:
 		_collected = true
-		GameStateManager.register_evidence(evidence_id)
+		GameStateManager.register_evidence(evidence_id, evidence_title, resolved_note)
 		AudioManager.play_sfx("evidence_pickup", 0.04, -3.0)
 		if visual_root != null:
 			visual_root.visible = false
 		var collider := get_parent() as CollisionObject3D
 		if collider != null:
 			collider.collision_layer = 0
-		GameStateManager.open_inspection(evidence_title, inspection_note)
+		GameStateManager.open_inspection(evidence_title, resolved_note)
 	else:
 		AudioManager.play_sfx("switch_click", 0.03, -7.0)
-		GameStateManager.open_inspection(evidence_title, inspection_note)
+		GameStateManager.open_inspection(evidence_title, resolved_note)

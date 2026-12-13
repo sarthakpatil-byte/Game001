@@ -7,6 +7,8 @@ extends Node
 signal interact_requested()
 signal flashlight_toggle_requested()
 signal crouch_toggle_requested()
+signal tool_switch_requested()
+signal journal_toggle_requested()
 signal pause_requested()
 
 @export var mouse_sensitivity: float = 0.0024
@@ -15,13 +17,37 @@ var _touch_move_vector: Vector2 = Vector2.ZERO
 var _touch_look_delta: Vector2 = Vector2.ZERO
 var _mouse_look_delta: Vector2 = Vector2.ZERO
 var _touch_sprint_held: bool = false
+var _last_pause_frame: int = -1
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_emit_pause_requested()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		pause_requested.emit()
+		_emit_pause_requested()
 		get_viewport().set_input_as_handled()
 		return
+
+	if event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo and key_event.keycode == KEY_BACK:
+			_emit_pause_requested()
+			get_viewport().set_input_as_handled()
+			return
+
+	if event.is_action_pressed("toggle_journal"):
+		var state := GameStateManager.current_state
+		if state == GameStateManager.GameState.PLAYING or state == GameStateManager.GameState.JOURNAL:
+			journal_toggle_requested.emit()
+			get_viewport().set_input_as_handled()
+			return
 
 	if not GameStateManager.is_gameplay_active():
 		return
@@ -36,6 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		flashlight_toggle_requested.emit()
 	elif event.is_action_pressed("crouch"):
 		crouch_toggle_requested.emit()
+	elif event.is_action_pressed("switch_tool"):
+		tool_switch_requested.emit()
 
 
 func get_move_vector() -> Vector2:
@@ -97,5 +125,24 @@ func trigger_touch_crouch() -> void:
 		crouch_toggle_requested.emit()
 
 
+func trigger_touch_switch_tool() -> void:
+	if GameStateManager.is_gameplay_active():
+		tool_switch_requested.emit()
+
+
+func trigger_touch_journal() -> void:
+	var state := GameStateManager.current_state
+	if state == GameStateManager.GameState.PLAYING or state == GameStateManager.GameState.JOURNAL:
+		journal_toggle_requested.emit()
+
+
 func trigger_touch_pause() -> void:
+	_emit_pause_requested()
+
+
+func _emit_pause_requested() -> void:
+	var frame := Engine.get_process_frames()
+	if _last_pause_frame == frame:
+		return
+	_last_pause_frame = frame
 	pause_requested.emit()

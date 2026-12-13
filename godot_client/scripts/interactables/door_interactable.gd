@@ -13,6 +13,7 @@ var _tween: Tween = null
 
 
 func _ready() -> void:
+	add_to_group("doors")
 	_is_open = starts_open
 	if hinge_node != null and _is_open:
 		hinge_node.rotation_degrees.y = open_angle_deg
@@ -29,6 +30,32 @@ func _on_interact(_actor: Node) -> void:
 	AudioManager.play_sfx("door_creak", 0.08, -4.0)
 	_animate_hinge()
 	_refresh_prompt()
+
+
+func ghost_trigger_move() -> void:
+	if is_locked:
+		AudioManager.play_sfx("locked_rattle", 0.06, -6.0)
+		return
+	_is_open = not _is_open
+	AudioManager.play_sfx("door_creak", 0.12, -5.0)
+	_animate_hinge()
+	_refresh_prompt()
+
+
+func ghost_ensure_open() -> void:
+	if is_locked or _is_open:
+		return
+	_is_open = true
+	AudioManager.play_sfx("door_creak", 0.1, -7.0)
+	_animate_hinge()
+	_refresh_prompt()
+
+
+func get_world_position() -> Vector3:
+	if hinge_node != null:
+		return hinge_node.global_position
+	var parent_3d := get_parent() as Node3D
+	return parent_3d.global_position if parent_3d != null else Vector3.ZERO
 
 
 func _animate_hinge() -> void:

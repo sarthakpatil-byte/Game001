@@ -1,0 +1,140 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal_controller.gd" id="1_journal"]
+
+[node name="JournalMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_journal")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.07
+anchor_right = 0.94
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="RootVBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="Panel/Margin/RootVBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Investigation Journal"
+
+[node name="HintLabel" type="Label" parent="Panel/Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.8, 0.88, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "Tap Close or press J / Back to return"
+
+[node name="HSeparatorTop" type="HSeparator" parent="Panel/Margin/RootVBox"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="EvidenceColumn" type="VBoxContainer" parent="Panel/Margin/RootVBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EvidenceHeader" type="Label" parent="Panel/Margin/RootVBox/Columns/EvidenceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Collected Evidence (0 / 3)"
+
+[node name="EvidenceScroll" type="ScrollContainer" parent="Panel/Margin/RootVBox/Columns/EvidenceColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EvidenceList" type="VBoxContainer" parent="Panel/Margin/RootVBox/Columns/EvidenceColumn/EvidenceScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="VSeparator" type="VSeparator" parent="Panel/Margin/RootVBox/Columns"]
+layout_mode = 2
+
+[node name="GhostColumn" type="VBoxContainer" parent="Panel/Margin/RootVBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="GhostHeader" type="Label" parent="Panel/Margin/RootVBox/Columns/GhostColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Ghost Identification Catalog"
+
+[node name="GhostScroll" type="ScrollContainer" parent="Panel/Margin/RootVBox/Columns/GhostColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GhostList" type="VBoxContainer" parent="Panel/Margin/RootVBox/Columns/GhostColumn/GhostScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HSeparatorBottom" type="HSeparator" parent="Panel/Margin/RootVBox"]
+layout_mode = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="Panel/Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.9, 0.96, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "Collect all 3 evidence items to unlock identification."
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="Panel/Margin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+text = "Close Journal"
+
+[node name="SubmitButton" type="Button" parent="Panel/Margin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 46)
+layout_mode = 2
+disabled = true
+text = "Submit Identification"

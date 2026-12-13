@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GhostTypeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ghost_type_data.gd" id="1_ghost"]
+
+[resource]
+script = ExtResource("1_ghost")
+ghost_id = "frost_poltergeist"
+display_name = "Frost Poltergeist"
+summary = "A physical entity that shifts furniture and speaks on EVP tape while keeping electromagnetic activity capped at EMF Level 3."
+matching_evidence = PackedStringArray("Low EMF (Level 3 Max)", "Audio Whisper (EVP)", "Thrown Objects")
+max_emf_level = 3
+briefing_clue = "Prior occupants found heavy furniture dragged across the floor while room temperatures dropped abruptly."
+emf_clue = "Circuit meter never exceeded EMF Level 3 (2.4 mG)—no Level 5 electromagnetic spike occurred."
+tape_clue = "Tape records wooden objects sliding violently followed by a guttural EVP whisper at 03:14."
+roam_speed = 1.75
+hunt_speed = 2.95
+idle_duration_min = 2.0
+idle_duration_max = 4.0
+event_cooldown_min = 7.0
+event_cooldown_max = 13.0
+hunt_chance = 0.24
+emf_emission_range = 6.5
+emf_roam_level = 2
+emf_event_level = 3
+light_event_weight = 0.15
+door_event_weight = 0.65
+sound_event_weight = 0.20
+manifest_color = Color(0.8, 0.94, 1, 1)

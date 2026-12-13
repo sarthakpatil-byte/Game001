@@ -8,15 +8,22 @@ extends Control
 @onready var room_label: Label = %RoomLabel
 @onready var evidence_label: Label = %EvidenceLabel
 @onready var flashlight_label: Label = %FlashlightLabel
+@onready var equipment_label: Label = %EquipmentLabel
+@onready var hunt_warning_label: Label = %HuntWarningLabel
 @onready var inspection_panel: PanelContainer = %InspectionPanel
 @onready var inspection_title: Label = %InspectionTitle
 @onready var inspection_body: Label = %InspectionBody
 @onready var inspection_close_button: Button = %InspectionCloseButton
 
+var _active_tool_id: String = "flashlight"
+var _active_tool_name: String = "Flashlight"
+var _emf_level: int = 0
+
 
 func _ready() -> void:
 	prompt_label.visible = false
 	inspection_panel.visible = false
+	hunt_warning_label.visible = false
 
 	GameStateManager.room_changed.connect(_on_room_changed)
 	GameStateManager.evidence_collected.connect(_on_evidence_collected)
@@ -27,6 +34,7 @@ func _ready() -> void:
 
 	_on_room_changed(GameStateManager.current_room)
 	_update_evidence_label(GameStateManager.get_collected_evidence_count(), GameStateManager.total_evidence_target)
+	_refresh_equipment_label()
 
 
 func set_interaction_prompt(prompt: String) -> void:
@@ -43,6 +51,35 @@ func set_interaction_prompt(prompt: String) -> void:
 
 func set_flashlight_state(is_on: bool) -> void:
 	flashlight_label.text = "Flashlight: ON" if is_on else "Flashlight: OFF"
+
+
+func set_active_tool(item: EquipmentItem) -> void:
+	if item == null:
+		return
+	_active_tool_id = item.item_id
+	_active_tool_name = item.display_name
+	_refresh_equipment_label()
+
+
+func set_emf_level(level: int) -> void:
+	_emf_level = level
+	_refresh_equipment_label()
+
+
+func set_hunt_warning(active: bool, is_chase: bool = false) -> void:
+	hunt_warning_label.visible = active
+	if active:
+		hunt_warning_label.text = (
+			"ENTITY HUNTING — EVADE!" if is_chase
+			else "WARNING: HUNT STARTING — CREATE DISTANCE!"
+		)
+
+
+func _refresh_equipment_label() -> void:
+	if _active_tool_id == "emf_reader":
+		equipment_label.text = "Tool [Q]: EMF Reader (Level %d / 5)" % _emf_level
+	else:
+		equipment_label.text = "Tool [Q]: %s" % _active_tool_name
 
 
 func _on_room_changed(room_name: String) -> void:

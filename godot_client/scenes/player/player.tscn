@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/camera_controller.gd" id="2_camera"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/equipment/equipment_manager.gd" id="4_eqmgr"]
 [ext_resource type="Script" path="res://scripts/equipment/flashlight_equipment.gd" id="5_flash"]
 [ext_resource type="Script" path="res://scripts/interaction/interaction_raycast.gd" id="6_ray"]
+[ext_resource type="Script" path="res://scripts/equipment/emf_reader_equipment.gd" id="7_emf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.34
@@ -31,6 +32,16 @@ emission_energy_multiplier = 2.2
 top_radius = 0.022
 bottom_radius = 0.022
 height = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emf_chassis"]
+albedo_color = Color(0.11, 0.13, 0.16, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_emf_chassis"]
+size = Vector3(0.068, 0.028, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_emf_led"]
+size = Vector3(0.009, 0.008, 0.016)
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -89,3 +100,32 @@ spot_range = 22.0
 spot_attenuation = 1.4
 spot_angle = 34.0
 spot_angle_attenuation = 0.85
+
+[node name="EMFReaderEquipment" type="Node3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager"]
+visible = false
+script = ExtResource("7_emf")
+
+[node name="Chassis" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, -0.02, 0.01, -0.02)
+mesh = SubResource("BoxMesh_emf_chassis")
+surface_material_override/0 = SubResource("StandardMaterial3D_emf_chassis")
+
+[node name="LED1" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment/Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022, 0.016, -0.02)
+mesh = SubResource("BoxMesh_emf_led")
+
+[node name="LED2" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment/Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, 0.016, -0.02)
+mesh = SubResource("BoxMesh_emf_led")
+
+[node name="LED3" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment/Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, -0.02)
+mesh = SubResource("BoxMesh_emf_led")
+
+[node name="LED4" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment/Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, 0.016, -0.02)
+mesh = SubResource("BoxMesh_emf_led")
+
+[node name="LED5" type="MeshInstance3D" parent="CameraController/Camera3D/EquipmentMount/EquipmentManager/EMFReaderEquipment/Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022, 0.016, -0.02)
+mesh = SubResource("BoxMesh_emf_led")

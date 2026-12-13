@@ -1,0 +1,149 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/result_screen_controller.gd" id="1_result"]
+
+[node name="ResultScreen" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_result")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.88)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.86, 0.88)
+theme_override_font_sizes/font_size = 14
+text = "INVESTIGATION REPORT"
+horizontal_alignment = 1
+
+[node name="OutcomeLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "CORRECT IDENTIFICATION"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.88, 0.93, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Your evidence matched the paranormal entity."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator1" type="HSeparator" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SelectedRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Margin/VBox/SelectedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Your Identification"
+
+[node name="SelectedGhostValue" type="Label" parent="CenterContainer/Panel/Margin/VBox/SelectedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Echo Shade"
+horizontal_alignment = 2
+
+[node name="ActualRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Margin/VBox/ActualRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Actual Entity"
+
+[node name="ActualGhostValue" type="Label" parent="CenterContainer/Panel/Margin/VBox/ActualRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Echo Shade"
+horizontal_alignment = 2
+
+[node name="TimeRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Margin/VBox/TimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Time Taken"
+
+[node name="TimeValue" type="Label" parent="CenterContainer/Panel/Margin/VBox/TimeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="EvidenceRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Margin/VBox/EvidenceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Evidence Collected"
+
+[node name="EvidenceValue" type="Label" parent="CenterContainer/Panel/Margin/VBox/EvidenceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3 / 3"
+horizontal_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RestartButton" type="Button" parent="CenterContainer/Panel/Margin/VBox/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/Panel/Margin/VBox/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Main Menu"

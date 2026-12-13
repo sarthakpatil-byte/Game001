@@ -1,15 +1,17 @@
 class_name EquipmentManager
 extends Node3D
 ## Manages equipped player gear slots without coupling directly to InputProvider
-## or UI elements.
+## or UI elements. Keeps Flashlight usable even while another tool is held.
 
 signal active_equipment_changed(item: EquipmentItem)
 signal flashlight_state_changed(is_on: bool)
+signal emf_level_changed(level: int)
 
 @export var sway_amount: float = 0.015
 @export var sway_speed: float = 10.0
 
 @onready var flashlight: FlashlightEquipment = $FlashlightEquipment
+@onready var emf_reader: EMFReaderEquipment = $EMFReaderEquipment
 
 var _slots: Array[EquipmentItem] = []
 var _active_index: int = 0
@@ -26,6 +28,8 @@ func _ready() -> void:
 
 	if flashlight != null:
 		flashlight.state_changed.connect(_on_flashlight_state_changed)
+	if emf_reader != null:
+		emf_reader.level_changed.connect(_on_emf_level_changed)
 
 	if not _slots.is_empty():
 		equip_slot(0)
@@ -43,10 +47,29 @@ func equip_slot(index: int) -> void:
 	active_equipment_changed.emit(_slots[_active_index])
 
 
+func cycle_tool() -> void:
+	if _slots.size() <= 1:
+		return
+	var next_index := (_active_index + 1) % _slots.size()
+	equip_slot(next_index)
+	AudioManager.play_sfx("switch_click", 0.04, -7.0)
+
+
+func get_active_equipment() -> EquipmentItem:
+	if _slots.is_empty():
+		return null
+	return _slots[_active_index]
+
+
 func trigger_primary_action() -> void:
 	if _slots.is_empty():
 		return
 	_slots[_active_index].primary_action()
+
+
+func trigger_flashlight_toggle() -> void:
+	if flashlight != null:
+		flashlight.primary_action()
 
 
 func get_flashlight_state() -> bool:
@@ -55,3 +78,7 @@ func get_flashlight_state() -> bool:
 
 func _on_flashlight_state_changed(is_on: bool) -> void:
 	flashlight_state_changed.emit(is_on)
+
+
+func _on_emf_level_changed(level: int) -> void:
+	emf_level_changed.emit(level)

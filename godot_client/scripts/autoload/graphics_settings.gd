@@ -10,6 +10,8 @@ enum QualityPreset {
 
 signal settings_applied(preset: QualityPreset)
 
+const SETTINGS_PATH := "user://settings.cfg"
+
 const PRESET_NAMES := {
 	QualityPreset.LOW: "Low (Battery / Entry Android)",
 	QualityPreset.MEDIUM: "Medium (Balanced Android)",
@@ -29,10 +31,37 @@ var _world_environment: WorldEnvironment = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if OS.has_feature("android"):
-		apply_preset(QualityPreset.MEDIUM)
-	else:
-		apply_preset(QualityPreset.HIGH)
+	load_settings()
+
+
+func load_settings() -> void:
+	var default_preset := QualityPreset.MEDIUM if OS.has_feature("android") else QualityPreset.HIGH
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		apply_preset(default_preset, false)
+		return
+
+	var saved_preset := clampi(int(cfg.get_value("graphics", "preset", int(default_preset))), 0, 2) as QualityPreset
+	apply_preset(saved_preset, false)
+
+	if cfg.has_section_key("graphics", "render_scale"):
+		apply_render_scale(float(cfg.get_value("graphics", "render_scale", render_scale)), false)
+
+	touch_sensitivity = clampf(float(cfg.get_value("controls", "touch_sensitivity", touch_sensitivity)), 0.1, 0.8)
+	invert_y = bool(cfg.get_value("controls", "invert_y", invert_y))
+	show_touch_controls_on_desktop = bool(cfg.get_value("controls", "show_touch_controls_on_desktop", show_touch_controls_on_desktop))
+	settings_applied.emit(current_preset)
+
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("graphics", "preset", int(current_preset))
+	cfg.set_value("graphics", "render_scale", render_scale)
+	cfg.set_value("controls", "touch_sensitivity", touch_sensitivity)
+	cfg.set_value("controls", "invert_y", invert_y)
+	cfg.set_value("controls", "show_touch_controls_on_desktop", show_touch_controls_on_desktop)
+	cfg.save(SETTINGS_PATH)
 
 
 func register_world_environment(world_env: WorldEnvironment) -> void:
@@ -40,7 +69,7 @@ func register_world_environment(world_env: WorldEnvironment) -> void:
 	_apply_environment_settings()
 
 
-func apply_preset(preset: QualityPreset) -> void:
+func apply_preset(preset: QualityPreset, save: bool = true) -> void:
 	current_preset = preset
 	match preset:
 		QualityPreset.LOW:
@@ -62,19 +91,41 @@ func apply_preset(preset: QualityPreset) -> void:
 			_set_viewport_msaa(Viewport.MSAA_2X)
 			RenderingServer.directional_shadow_atlas_set_size(4096, true)
 
-	apply_render_scale(render_scale)
+	apply_render_scale(render_scale, false)
 	Engine.max_fps = target_fps
 	_apply_environment_settings()
 	_apply_scene_light_shadows()
+	if save:
+		save_settings()
 	settings_applied.emit(current_preset)
 
 
-func apply_render_scale(scale_value: float) -> void:
+func apply_render_scale(scale_value: float, save: bool = true) -> void:
 	render_scale = clampf(scale_value, 0.5, 1.0)
 	var viewport := get_viewport()
 	if viewport != null:
 		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 		viewport.scaling_3d_scale = render_scale
+	if save:
+		save_settings()
+
+
+func set_touch_sensitivity(value: float, save: bool = true) -> void:
+	touch_sensitivity = clampf(value, 0.1, 0.8)
+	if save:
+		save_settings()
+
+
+func set_invert_y(enabled: bool, save: bool = true) -> void:
+	invert_y = enabled
+	if save:
+		save_settings()
+
+
+func set_show_touch_controls_on_desktop(enabled: bool, save: bool = true) -> void:
+	show_touch_controls_on_desktop = enabled
+	if save:
+		save_settings()
 
 
 func cycle_preset() -> void:

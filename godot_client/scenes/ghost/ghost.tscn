@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ghost/ghost_ai_controller.gd" id="1_ai"]
+[ext_resource type="Script" path="res://scripts/ghost/ghost_visuals.gd" id="2_vis"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_core"]
+top_radius = 0.11
+bottom_radius = 0.32
+height = 1.22
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_crown"]
+size = Vector3(0.22, 0.22, 0.22)
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+inner_radius = 0.27
+outer_radius = 0.34
+rings = 16
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_shard"]
+size = Vector3(0.06, 0.62, 0.14)
+
+[node name="Ghost" type="Node3D"]
+script = ExtResource("1_ai")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.45
+path_max_distance = 2.0
+
+[node name="GhostVisuals" type="Node3D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="BodyPivot" type="Node3D" parent="GhostVisuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+
+[node name="MonolithCore" type="MeshInstance3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_core")
+
+[node name="CrownDiamond" type="MeshInstance3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(0.707107, -0.5, 0.5, 0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0, 1.54, 0)
+mesh = SubResource("BoxMesh_crown")
+
+[node name="OrbitHalo" type="MeshInstance3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.92388, 0.382683, 0, -0.382683, 0.92388, 0, 1.1, 0)
+mesh = SubResource("TorusMesh_halo")
+
+[node name="LeftShard" type="MeshInstance3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.34, 1.02, 0)
+mesh = SubResource("BoxMesh_shard")
+
+[node name="RightShard" type="MeshInstance3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 0.34, 1.02, 0)
+mesh = SubResource("BoxMesh_shard")
+
+[node name="ManifestLight" type="OmniLight3D" parent="GhostVisuals/BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+visible = false
+light_color = Color(0.55, 0.85, 1, 1)
+light_energy = 1.2
+omni_range = 4.2
+
+[node name="PositionalAudio" type="AudioStreamPlayer3D" parent="GhostVisuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+bus = &"SFX"
+max_distance = 22.0
+unit_size = 2.5

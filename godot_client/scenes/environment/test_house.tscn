@@ -1,9 +1,11 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="1_door"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/light_switch.tscn" id="2_switch"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/evidence_item.tscn" id="3_evid"]
 [ext_resource type="Script" path="res://scripts/environment/room_zone.gd" id="4_zone"]
+[ext_resource type="Script" path="res://scripts/environment/emf_spot.gd" id="5_emf"]
+[ext_resource type="Script" path="res://scripts/environment/house_navigation.gd" id="6_nav"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.02, 0.03, 0.06, 1)
@@ -64,7 +66,10 @@ light_color = Color(0.55, 0.66, 0.88, 1)
 light_energy = 0.22
 shadow_enabled = false
 
-[node name="Architecture" type="Node3D" parent="."]
+[node name="HouseNavigation" type="NavigationRegion3D" parent="."]
+script = ExtResource("6_nav")
+
+[node name="Architecture" type="Node3D" parent="HouseNavigation"]
 
 [node name="Floor" type="CSGBox3D" parent="Architecture"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -156,7 +161,7 @@ use_collision = true
 size = Vector3(2.4, 3, 0.2)
 material = SubResource("Mat_wall")
 
-[node name="Furniture" type="Node3D" parent="."]
+[node name="Furniture" type="Node3D" parent="HouseNavigation"]
 
 [node name="FoyerTable" type="CSGBox3D" parent="Furniture"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.4, 2.5)
@@ -244,26 +249,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.48, 0, -2.2)
 [node name="Switch_Foyer" parent="Interactables" instance=ExtResource("2_switch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 1.3, 0.12)
 
-[node name="LightSwitchInteractable" parent="Interactables/Switch_Foyer" index="3"]
+[node name="LightSwitchInteractable" parent="Interactables/Switch_Foyer" index="3" node_paths=PackedStringArray("target_lights")]
 target_lights = [NodePath("../../../Lights/FoyerLight")]
 starts_on = true
 
 [node name="Switch_Living" parent="Interactables" instance=ExtResource("2_switch")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.12, 1.3, 2.05)
 
-[node name="LightSwitchInteractable" parent="Interactables/Switch_Living" index="3"]
+[node name="LightSwitchInteractable" parent="Interactables/Switch_Living" index="3" node_paths=PackedStringArray("target_lights")]
 target_lights = [NodePath("../../../Lights/LivingLight")]
 
 [node name="Switch_Corridor" parent="Interactables" instance=ExtResource("2_switch")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2.05, 1.3, -0.12)
 
-[node name="LightSwitchInteractable" parent="Interactables/Switch_Corridor" index="3"]
+[node name="LightSwitchInteractable" parent="Interactables/Switch_Corridor" index="3" node_paths=PackedStringArray("target_lights")]
 target_lights = [NodePath("../../../Lights/CorridorLight")]
 
 [node name="Switch_Study" parent="Interactables" instance=ExtResource("2_switch")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.05, 1.3, -2.32)
 
-[node name="LightSwitchInteractable" parent="Interactables/Switch_Study" index="3"]
+[node name="LightSwitchInteractable" parent="Interactables/Switch_Study" index="3" node_paths=PackedStringArray("target_lights")]
 target_lights = [NodePath("../../../Lights/StudyLight")]
 
 [node name="Evidence_Briefing" parent="Interactables" instance=ExtResource("3_evid")]
@@ -331,6 +336,52 @@ room_name = "Basement Study"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZones/Zone_Study"]
 shape = SubResource("BoxShape3D_study")
+
+[node name="EMFSpots" type="Node3D" parent="."]
+
+[node name="EMFSpot_Foyer" type="Marker3D" parent="EMFSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.1, 1.4)
+script = ExtResource("5_emf")
+max_range = 5.0
+peak_level = 3
+
+[node name="EMFSpot_Living" type="Marker3D" parent="EMFSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.0, 3.2)
+script = ExtResource("5_emf")
+max_range = 6.0
+peak_level = 5
+
+[node name="EMFSpot_Study" type="Marker3D" parent="EMFSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.1, -4.6)
+script = ExtResource("5_emf")
+max_range = 6.5
+peak_level = 5
+
+[node name="GhostWaypoints" type="Node3D" parent="."]
+
+[node name="WP_FoyerA" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 2.2)
+
+[node name="WP_FoyerB" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 4.2)
+
+[node name="WP_LivingA" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 2)
+
+[node name="WP_LivingB" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 4.8)
+
+[node name="WP_CorridorA" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -1.1)
+
+[node name="WP_CorridorB" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -1.1)
+
+[node name="WP_StudyA" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -4)
+
+[node name="WP_StudyB" type="Marker3D" parent="GhostWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -3.2)
 
 [editable path="Interactables/Door_FrontLocked"]
 [editable path="Interactables/Switch_Foyer"]

@@ -1,4 +1,4 @@
-class_name VirtualJoystick
+class_name TouchVirtualJoystick
 extends Control
 ## Multi-touch virtual analog stick rendered via Godot Control._draw().
 ## Tracks a single touch finger index so camera look on the right side
