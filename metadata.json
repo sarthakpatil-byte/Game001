@@ -1,0 +1,8 @@
+{
+  "name": "Paranormal Investigation — Godot 4 Client Foundation",
+  "description": "Foundational Godot 4.3 3D first-person Android client architecture for a cooperative paranormal investigation game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

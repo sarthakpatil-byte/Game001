@@ -1,0 +1,140 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopLeftMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 340.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+
+[node name="StatusVBox" type="VBoxContainer" parent="TopLeftMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="RoomLabel" type="Label" parent="TopLeftMargin/StatusVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.98, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "Location: Entry Foyer"
+
+[node name="EvidenceLabel" type="Label" parent="TopLeftMargin/StatusVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.82, 0.92, 0.88)
+theme_override_font_sizes/font_size = 14
+text = "Evidence: 0 / 3"
+
+[node name="FlashlightLabel" type="Label" parent="TopLeftMargin/StatusVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.86, 0.78)
+theme_override_font_sizes/font_size = 13
+text = "Flashlight: ON"
+
+[node name="CenterReticleHolder" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Reticle" type="ColorRect" parent="CenterReticleHolder"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.92, 0.95, 0.98, 0.55)
+
+[node name="PromptAnchor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = 26.0
+offset_right = 190.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="PromptAnchor"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "[E / Tap] Interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InspectionPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -125.0
+offset_right = 240.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="InspectionPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="InspectionPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InspectionTitle" type="Label" parent="InspectionPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Evidence Title"
+
+[node name="InspectionBody" type="Label" parent="InspectionPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Evidence description goes here."
+autowrap_mode = 3
+
+[node name="InspectionCloseButton" type="Button" parent="InspectionPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Close Note"

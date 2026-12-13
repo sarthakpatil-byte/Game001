@@ -1,0 +1,118 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls_controller.gd" id="1_touch"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="2_joy"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_touch")
+
+[node name="LookZone" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+anchor_left = 0.38
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -224.0
+offset_right = 224.0
+offset_bottom = -44.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="TopRightControls" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 66.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="DebugButton" type="Button" parent="TopRightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 46)
+layout_mode = 2
+focus_mode = 0
+text = "DEBUG"
+
+[node name="PauseButton" type="Button" parent="TopRightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 46)
+layout_mode = 2
+focus_mode = 0
+text = "PAUSE"
+
+[node name="ActionPad" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -248.0
+offset_top = -268.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="InteractButton" type="Button" parent="ActionPad"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
+focus_mode = 0
+text = "INTERACT"
+
+[node name="ActionRow1" type="HBoxContainer" parent="ActionPad"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="FlashlightButton" type="Button" parent="ActionPad/ActionRow1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 54)
+layout_mode = 2
+focus_mode = 0
+text = "LIGHT: ON"
+
+[node name="SprintButton" type="Button" parent="ActionPad/ActionRow1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 54)
+layout_mode = 2
+focus_mode = 0
+text = "SPRINT"
+
+[node name="ActionRow2" type="HBoxContainer" parent="ActionPad"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="CrouchButton" type="Button" parent="ActionPad/ActionRow2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 50)
+layout_mode = 2
+focus_mode = 0
+text = "CROUCH"

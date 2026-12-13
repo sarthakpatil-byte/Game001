@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door_interactable.gd" id="1_door"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.28, 0.19, 0.13, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(1.05, 2.25, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1.05, 2.25, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+size = Vector3(0.14, 0.04, 0.14)
+
+[node name="Door" type="Node3D"]
+
+[node name="Hinge" type="Node3D" parent="."]
+
+[node name="DoorBody" type="StaticBody3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.525, 1.125, 0)
+collision_layer = 5
+collision_mask = 0
+
+[node name="DoorMesh" type="MeshInstance3D" parent="Hinge/DoorBody"]
+mesh = SubResource("BoxMesh_frame")
+surface_material_override/0 = SubResource("StandardMaterial3D_door")
+
+[node name="HandleMesh" type="MeshInstance3D" parent="Hinge/DoorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, -0.08, 0)
+mesh = SubResource("BoxMesh_handle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorBody"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="DoorInteractable" type="Node" parent="Hinge/DoorBody" node_paths=PackedStringArray("hinge_node")]
+script = ExtResource("1_door")
+hinge_node = NodePath("../..")

@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="1_switch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_switch"]
+size = Vector3(0.16, 0.22, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plate"]
+albedo_color = Color(0.75, 0.74, 0.7, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+size = Vector3(0.11, 0.16, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rocker"]
+albedo_color = Color(0.88, 0.86, 0.82, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_rocker"]
+size = Vector3(0.035, 0.055, 0.035)
+
+[node name="LightSwitch" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_switch")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_plate")
+surface_material_override/0 = SubResource("StandardMaterial3D_plate")
+
+[node name="RockerMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = SubResource("BoxMesh_rocker")
+surface_material_override/0 = SubResource("StandardMaterial3D_rocker")
+
+[node name="LightSwitchInteractable" type="Node" parent="." node_paths=PackedStringArray("switch_rocker")]
+script = ExtResource("1_switch")
+switch_rocker = NodePath("../RockerMesh")
