@@ -168,7 +168,7 @@ func _sync_ghost_buttons() -> void:
 		var btn := _ghost_buttons[ghost] as Button
 		if btn == null:
 			continue
-		var is_selected := ghost == _selected_ghost
+		var is_selected: bool = ghost == _selected_ghost
 		btn.set_pressed_no_signal(is_selected)
 		btn.text = "Selected" if is_selected else "Select"
 
